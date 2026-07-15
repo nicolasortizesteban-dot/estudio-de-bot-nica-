@@ -1,0 +1,209 @@
+/* 
+  Herbario Digital y Asistente Botánico - Estilos Personalizados
+  Diseño inspirado en la naturaleza: Tonos esmeralda, salvia, blancos cálidos y carbón.
+*/
+
+/* Importación de variables y estilos base de Tailwind si se compila localmente, 
+   o estilos adicionales para enriquecer la experiencia visual */
+   
+:root {
+  --color-emerald-primary: #15803d;
+  --color-emerald-light: #dcfce7;
+  --color-sage: #5f7f6a;
+}
+
+/* Animaciones de partículas para el simulador de fotosíntesis */
+@keyframes float-up {
+  0% {
+    transform: translateY(20px) translateX(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-80px) translateX(var(--float-x, 15px));
+    opacity: 0;
+  }
+}
+
+.particle-co2 {
+  --float-x: -20px;
+  animation: float-up 3s infinite linear;
+}
+
+.particle-h2o {
+  --float-x: 10px;
+  animation: float-up 2.5s infinite linear;
+}
+
+.particle-o2 {
+  --float-x: 25px;
+  animation: float-up 3.5s infinite linear;
+}
+
+.particle-sugar {
+  --float-x: -5px;
+  animation: float-up 4s infinite linear;
+}
+
+/* Efectos de respiración de hojas */
+@keyframes pulse-leaf {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(34, 197, 94, 0.2));
+  }
+  50% {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.4));
+  }
+}
+
+.animate-pulse-leaf {
+  animation: pulse-leaf 4s infinite ease-in-out;
+}
+
+/* Animación de marchitado gradual */
+.wilt-transition {
+  transition: filter 2s ease, transform 2s ease, opacity 1s ease;
+}
+
+/* Transiciones de pestañas */
+.tab-content {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tab-content.hidden {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Sombreado botánico sutil */
+.botanic-shadow {
+  box-shadow: 0 4px 20px -2px rgba(21, 128, 61, 0.08), 0 2px 8px -1px rgba(0, 0, 0, 0.04);
+}
+
+.botanic-shadow-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.botanic-shadow-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -4px rgba(21, 128, 61, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+}
+
+/* Estilización de barras de desplazamiento */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Estilos para el Chat */
+.chat-bubble-user {
+  border-bottom-right-radius: 2px;
+}
+
+.chat-bubble-bot {
+  border-bottom-left-radius: 2px;
+}
+
+/* Marcadores anatómicos interactivos */
+.anatomy-marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: #16a34a;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.3);
+  transition: all 0.2s ease;
+}
+
+.anatomy-marker:hover {
+  transform: scale(1.3);
+  background-color: #15803d;
+  box-shadow: 0 0 0 6px rgba(21, 128, 61, 0.4);
+}
+
+.anatomy-marker::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 163, 74, 0.5);
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Marcadores del Atlas Anatómico */
+.atlas-marker {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #059669; /* Verde esmeralda para el atlas */
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.atlas-marker::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(5, 150, 105, 0.6);
+  animation: ping-atlas 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.atlas-marker:hover {
+  transform: scale(1.3);
+  background-color: #047857;
+  box-shadow: 0 0 0 8px rgba(4, 120, 87, 0.4);
+}
+
+.atlas-marker.active {
+  background-color: #b91c1c; /* Rojo cuando está activo para contrastar */
+  box-shadow: 0 0 0 8px rgba(185, 28, 28, 0.4);
+}
+
+.atlas-marker.active::before {
+  border-color: rgba(185, 28, 28, 0.6);
+}
+
+@keyframes ping-atlas {
+  75%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}

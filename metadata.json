@@ -1,0 +1,6 @@
+{
+  "name": "Herbario Digital y Asistente Botánico",
+  "description": "Una plataforma educativa interactiva con un herbario digital, simulador de fotosíntesis, trivia botánica y asistente de chat para estudiantes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
